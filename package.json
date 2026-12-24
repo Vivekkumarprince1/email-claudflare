@@ -1,0 +1,36 @@
+{
+  "name": "free-cloudflare-email",
+  "version": "1.0.0",
+  "description": "Free email management system using Cloudflare services",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "setup": "node scripts/setup.js",
+    "migrate": "node scripts/run-migrations.js",
+    "migrate:remote": "node scripts/run-migrations.js --remote",
+    "db:create": "wrangler d1 create email-system-db",
+    "db:migrations:create": "wrangler d1 migrations create email-system-db",
+    "db:migrations:apply": "wrangler d1 migrations apply email-system-db",
+    "db:migrations:apply:remote": "wrangler d1 migrations apply email-system-db --remote",
+    "cf-typegen": "wrangler types"
+  },
+  "keywords": [
+    "cloudflare",
+    "email",
+    "workers",
+    "d1"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260923.1",
+    "typescript": "^5.6.3",
+    "wrangler": "^4.137.0"
+  },
+  "dependencies": {
+    "hono": "^4.6.3",
+    "mimetext": "^3.0.28",
+    "postal-mime": "^2.3.2"
+  }
+}

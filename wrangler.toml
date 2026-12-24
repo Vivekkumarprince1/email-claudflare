@@ -1,0 +1,31 @@
+name = "free-cloudflare-email"
+main = "src/index.ts"
+compatibility_date = "2024-10-31"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+
+# D1 Database binding
+[[d1_databases]]
+binding = "DB"
+database_name = "fmpg"
+database_id = "c834b4e4-8f38-4e19-8f52-93544708277e"
+
+# Email routing bindings
+[[send_email]]
+name = "SEND_EMAIL"
+
+# Cron trigger for email cleanup
+[triggers]
+crons = ["0 2 * * *"] # <-- Set your cron expression here
+
+# Environment variables
+[vars]
+ENVIRONMENT = "development"
+ADMIN_TOKEN = "admin-secret-token-change-this" # Change this to a secure token
+
+# 28b0ffb77dfe1d9b35dc2ec41bef6c257e7e20a39ccbf41efc4f326f20fbb0b8
+
+#fmpg151
